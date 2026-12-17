@@ -5,7 +5,7 @@ namespace OfferSimulation;
 
 public class Program
 {
-    private readonly string _version = "1.0.1";
+    private readonly string _version = "1.1.0";
 
     public static Task Main(string[] args) => new Program().RunAsync();
 
@@ -40,13 +40,14 @@ public class Program
             var convertedUrl = postbackUrl.ReplaceAll();
             await Request.SendAsync(convertedUrl);
         }
-        // ReSharper disable once FunctionNeverReturns
     }
 
     private static async Task<(string url, string ipAddress, List<Offer> offers)> GetInputAndOffersAsync()
     {
         var apiKey = ApiKey.GetInput();
         var url = PostbackUrl.GetInput();
+        var language = Language.GetInput();
+        var site = Site.GetInput();
 
         var offers = new Offers();
         var ipAddress = await IpAddress.GetAsync();
@@ -56,7 +57,7 @@ public class Program
             Environment.Exit(1);
         }
         
-        var offerResp = await offers.GetAsync(apiKey, ipAddress);
+        var offerResp = await offers.GetAsync(apiKey, ipAddress, language, site);
         return (url, ipAddress, offerResp);
     }
 }
